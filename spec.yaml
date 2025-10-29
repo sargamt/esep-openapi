@@ -1,0 +1,58 @@
+openapi: 3.2.0
+info:
+  title: Movie Payment API
+  description: API Documentation for X Movie Theater Payments. Allows for customers to see required payment fields, make payments, and delete previously saved card information.
+  version: 1.0.0
+  contact:
+    name: Sargam Thakur
+
+paths:
+  /payment:
+    get:
+      summary: Get all payment fields
+      description: Retrieves all required payment fields from schema to display on payment page.
+      responses:
+        '200':
+          description: A list of payment fields
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PaymentFields'
+        '404':
+          description: 404 Not Found - Internet address cannot be found.
+    post:
+      summary: Post payment details to database.
+      description: Sends inputted card information to database.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentFields'
+      responses:
+        '201':
+          description: Payment information posted.
+        '400':
+          description: Bad Request - Invalid Syntax.
+  /payment/{name}:
+    delete:
+      summary: Delete a saved card's information.
+      description: Delete's the card information under a logged in user's name.
+      responses:
+        '204':
+          description: Card information successfully deleted.
+        '404':
+          description: User's name not found in database.
+
+components:
+  schemas:
+    PaymentFields:
+      type: object
+      properties:
+        name:
+          type: string
+        cardNumber:
+          type: string
+        cvv:
+          type: string
